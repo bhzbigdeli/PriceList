@@ -1,0 +1,23 @@
+﻿@using PriceList.Data.Entities
+@model List<ProductCategory>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">لیست دسته بندی ها</h1>
+    <div class="row flex-md-row-reverse gap-1 justify-content-center">
+        @foreach (var item in Model)
+        {
+
+            <div class="card flex-column col-3 col-md-5 col-sm-5 col-xl-5 pt-3 pb-3 m-3">
+                <a href="Products?id=@item.Id">
+                    <h3 class="m-0">
+
+                        @item.Title
+                    </h3>
+                </a>
+            </div>
+        }
+    </div>
+</div>

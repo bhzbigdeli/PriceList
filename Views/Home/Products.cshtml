@@ -1,0 +1,65 @@
+﻿@using PriceList.Data.Entities
+
+@model IEnumerable<Product>
+
+@* @{
+    ViewData["Title"] = ViewBag.Title;
+}
+
+<h1>@ViewData["Title"]</h1> *@
+<div class="row flex-row justify-content-center ">
+    @foreach (var item in (List<ProductCategory>)ViewBag.ChildCategories)
+    {
+        <div class="col-3 col-md-4 col-xl-3 col-sm-6 card m-2 text-capitalize alert-link align-content-center btn-outline-light">
+            <a class="list-unstyled align-self-center m-3 text-decoration-none link-success" href="/Products?Id=@item.Id"> @item.Title</a>
+           
+        </div>
+        <div>
+            <table class="table table-striped-columns border-opacity-100 border-success" style="text-align:center">
+                <thead>
+                    <tr class="bg-success rounded-5">
+                        @* <th>
+                @Html.DisplayNameFor(model => model.CreatedDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastUpdateDate)
+            </th> *@
+                        <th style="text-align:center" class="bg-success p-2 text-light border-opacity-100 border-1 border-light ">
+                            @Html.DisplayNameFor(model => model.Title)
+                        </th>
+                        @foreach (var pItem in ViewBag.ProductPropertisQustions)
+                        {
+                            <th style="text-align:center" class="bg-success p-2 text-light border-1 align-items-center border-light">
+                                @pItem
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var prItem in item.Products)
+                    {
+
+                        <tr>
+                            @*  <td>
+                    @Html.DisplayFor(modelItem => item.CreatedDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LastUpdateDate)
+                </td> *@
+                            <td class="">
+                                @Html.DisplayFor(modelItem => item.Title)
+                            </td>
+                            @foreach (var i in prItem.ProductPropertiesAnswers.Split(','))
+                            {
+                                <th>
+                                    @i
+                                </th>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    }
+</div>
